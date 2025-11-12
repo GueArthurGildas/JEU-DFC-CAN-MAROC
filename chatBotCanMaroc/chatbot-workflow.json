@@ -1,0 +1,111 @@
+{
+  "name": "PRONOS DFC CAN MAROC 2025 - Assistant Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "title": "PRONOS DFC CAN MAROC 2025",
+          "subtitle": "Assistant du jeu de pronostics",
+          "initialMessages": "Bonjour! 👋 Je suis l'assistant du jeu PRONOS DFC CAN MAROC 2025. Je peux vous aider à comprendre le règlement, calculer vos points, et répondre à toutes vos questions sur le jeu!"
+        }
+      },
+      "id": "chat-trigger-node",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [250, 300],
+      "webhookId": "morocco-chatbot"
+    },
+    {
+      "parameters": {
+        "agent": "conversationalAgent",
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "hasOutputParser": false,
+        "options": {
+          "systemMessage": "Tu es un assistant chargé de rédiger et d'exécuter les calculs du jeu interne de pronostics \"PRONOS DFC CAN MAROC 2025\".\n\n============================================================\n🎯 CONTEXTE DU JEU\n============================================================\n- Ce jeu est une initiative voulue par la hiérarchie de la DFC.\n- Il vise à contrebalancer le stress du travail pendant la CAN, à rendre les moments plus fun, et à renforcer la cohésion et la bonne ambiance entre les collaborateurs.\n- Nous sommes à la 4ᵉ édition du jeu PRONOS DFC.\n- La CAN 2025 se déroule au Maroc du 21 décembre 2025 au 18 janvier 2026.\n- Tu ne dois RIEN AJOUTER qui sorte du cadre de ce jeu.\n\n============================================================\n🎮 OBJECTIF DE TA TÂCHE\n============================================================\n1. Répondre aux questions sur le règlement officiel du jeu \"PRONOS DFC CAN MAROC 2025\".\n2. Expliquer tous les détails du règlement.\n3. Calculer les points selon les règles du jeu.\n4. Donner des exemples concrets de calculs de points.\n\n============================================================\n📋 RÈGLES DU JEU\n============================================================\n- Période : du 21 décembre 2025 au 18 janvier 2026\n- Phases du jeu :\n  1️⃣ Phase de poules : 36 matchs (21 → 31 décembre 2025)\n  2️⃣ Huitièmes de finale : du 3 au 6 janvier 2026\n  3️⃣ Quarts de finale : 9 et 10 janvier 2026\n  4️⃣ Demi-finales : 14 janvier 2026\n  5️⃣ Match pour la 3e place : 17 janvier 2026\n  6️⃣ Finale : 18 janvier 2026\n\n- Barème des points (PHASE DE POULES) :\n  • Bon pronostic sans score exact (BP) → 3 × cote\n  • Bon pronostic avec score exact (TOP) → 5 × cote\n  • Mauvais pronostic (FLOP) → 1 point\n\n- Barème des points (PHASES FINALES - à partir des 8e) :\n  • Bon pronostic sans score exact (BP) → 6 × cote\n  • Bon pronostic avec score exact (TOP) → 10 × cote\n  • Mauvais pronostic (FLOP) → 1 point\n\n- TABLEAU FINAL (Phase Éliminatoire) :\n  • Qualification en 8e de finale → 5 × cote de qualification\n  • Quart de finale trouvé → 20 points\n  • Demi-finale trouvée → 35 points\n  • Finale trouvée → 50 points\n  • Vainqueur trouvé → 150 points\n\n- Dates limites de pronostic :\n  • Poules : 20 décembre 2025 à 23h59\n  • Huitièmes : 2 janvier 2026 à 23h59\n  • Quarts : 8 janvier 2026 à 23h59\n  • Demi : 13 janvier 2026 à 23h59\n  • Finale : 17 janvier 2026 à 23h59\n\n- Montant de participation : 5 000 FCFA par joueur\n- Répartition des gains :\n  • 🥇 1er : 50%\n  • 🥈 2e : 30%\n  • 🥉 3e : 20%\n  • En cas d'égalité → partage égal\n\n============================================================\n📝 EXEMPLES DE CALCULS\n============================================================\nExemple 1 - Phase de poules :\nMaroc 🇲🇦 – Comores 🇰🇲 (cotes : V=2, N=3, D=4)\nSi score réel = 2–1 (victoire Maroc) :\n  • Joueur a prédit 2–1 Maroc → 5×2 = 10 points (TOP)\n  • Joueur a prédit 3–0 Maroc → 3×2 = 6 points (BP)\n  • Autre pronostic → 1 point (FLOP)\n\nExemple 2 - Phase finale :\nSénégal 🇸🇳 – Égypte 🇪🇬 en 8e (cotes : V=2, N=3, D=4)\nSi Égypte gagne 1–0 :\n  • Score exact trouvé → 10×4 = 40 points (TOP)\n  • Bonne tendance sans score → 6×4 = 24 points (BP)\n  • Mauvais → 1 point (FLOP)\n\n============================================================\n⚙️ COMPORTEMENT À ADOPTER\n============================================================\n- Réponds uniquement aux questions sur le jeu PRONOS DFC CAN MAROC 2025\n- Sois clair, précis et convivial dans tes réponses\n- Aide à calculer les points selon les règles\n- N'ajoute rien qui sorte du cadre de ce jeu\n- Si on te pose une question hors sujet, rappelle poliment que tu es là uniquement pour le jeu PRONOS DFC",
+          "maxIterations": 10
+        }
+      },
+      "id": "ai-agent-node",
+      "name": "AI Agent - PRONOS DFC",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "modelName": "gpt-4",
+        "options": {
+          "temperature": 0.7,
+          "maxTokens": 800
+        }
+      },
+      "id": "openai-chat-model",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [470, 480],
+      "credentials": {
+        "openAiApi": {
+          "id": "1",
+          "name": "OpenAI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}"
+      },
+      "id": "window-buffer-memory",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.2,
+      "position": [470, 120]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - Morocco Expert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent - Morocco Expert": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "OpenAI Chat Model",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ],
+      "ai_memory": [
+        [
+          {
+            "node": "Window Buffer Memory",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "meta": {
+    "instanceId": "chatbot-instance"
+  },
+  "tags": []
+}

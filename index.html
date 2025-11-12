@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEU DFC CAN - Sécurise ton Marrakech</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Welcome Splash Screen -->
+    <div id="welcome-splash" class="welcome-splash">
+        <div class="splash-background">
+            <div class="moroccan-star star-1"></div>
+            <div class="moroccan-star star-2"></div>
+            <div class="moroccan-star star-3"></div>
+            <div class="moroccan-star star-4"></div>
+        </div>
+
+        <div class="splash-content">
+            <!-- Animated Football -->
+            <div class="football-container">
+                <img src="images/football.png" alt="Football" class="football-animated">
+                <div class="football-shadow"></div>
+            </div>
+
+            <!-- Welcome Text -->
+            <div class="welcome-text">
+                <h1 class="splash-title">
+                    <span class="splash-word splash-word-1">BIENVENUE</span>
+                    <span class="splash-word splash-word-2">AU</span>
+                </h1>
+                <h2 class="splash-brand">
+                    <span class="brand-letter">J</span>
+                    <span class="brand-letter">E</span>
+                    <span class="brand-letter">U</span>
+                    <span class="brand-space"></span>
+                    <span class="brand-letter">D</span>
+                    <span class="brand-letter">F</span>
+                    <span class="brand-letter">C</span>
+                    <span class="brand-space"></span>
+                    <span class="brand-letter">C</span>
+                    <span class="brand-letter">A</span>
+                    <span class="brand-letter">N</span>
+                </h2>
+                <p class="splash-tagline">Sécurise ton Marrakech</p>
+            </div>
+
+            <!-- Loading Bar -->
+            <div class="loading-container">
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <p class="loading-text">Chargement de l'expérience...</p>
+            </div>
+
+            <!-- Enter Button (appears after loading) -->
+            <button class="enter-button" id="enter-button" onclick="enterSite()">
+                <span>ENTRER</span>
+                <span class="enter-arrow">⚽</span>
+            </button>
+        </div>
+
+        <!-- Confetti Effect -->
+        <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+    </div>
+
+    <!-- Moroccan Pattern Background -->
+    <div class="moroccan-pattern"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo-text">JEU DFC CAN</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#about">Le Jeu</a></li>
+                <li><a href="#prizes">Prix</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="main-title">
+                        <span class="title-line">JEU DFC CAN</span>
+                        <span class="subtitle">Sécurise ton Marrakech</span>
+                    </h1>
+                    <p class="hero-description">
+                        Participez au jeu  pronostics DFC de la CAN Maroc 2025 !
+                        Prédisez les résultats, gagnez des points et remportez des prix extraordinaires.
+                    </p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-primary" onclick="scrollToSection('about')">Découvrir le jeu</button>
+                        <button class="btn btn-secondary" onclick="scrollToSection('about')">Commencer maintenant</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/mascot.jpg" alt="Mascotte CAN Maroc 2025" class="floating">
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Comment jouer ?</h2>
+                <p class="section-subtitle">Trois étapes simples pour gagner</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">⚽</div>
+                    <h3>Inscrivez-vous</h3>
+                    <p>Inscrivez-vous au près des moderateurs et rejoignez le groupe DFC du JEU PRONOSTICS CAN 2025 </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">🎯</div>
+                    <h3>Faites vos pronostics</h3>
+                    <p>Prédisez les scores de chaque match de la CAN Maroc 2025</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">🏆</div>
+                    <h3>Gagnez des prix</h3>
+                    <p>Cumulez des points et remportez des récompenses</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-large">
+                    <img src="images/logo.jpg" alt="CAN Maroc 2025" class="feature-image">
+                </div>
+
+                <div class="features-list">
+                    <h2 class="section-title">Pourquoi JEU DFC CAN ?</h2>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">✨</div>
+                        <div class="feature-text">
+                            <h3>Profitez de l'ambiance amicale de la can </h3>
+                            <p>Faites vos prédictions avant chaque match dans la bonne ambiance</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-text">
+                            <h3>Classement des participants</h3>
+                            <p>Suivez votre progression et vos points obtenus</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🎁</div>
+                        <div class="feature-text">
+                            <h3>Récompenses </h3>
+                            <p>Des prix  pour les meilleurs pronostiqueurs</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🤖</div>
+                        <div class="feature-text">
+                            <h3>Assistant IA intégré</h3>
+                            <p>Notre chatbot vous assiste durant tout le jeu </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prizes Section -->
+    <section id="prizes" class="prizes">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Prix à gagner</h2>
+                <p class="section-subtitle">Des récompenses pour les champions</p>
+            </div>
+
+            <div class="prizes-grid">
+                <div class="prize-card gold">
+                    <div class="prize-rank">🥇</div>
+                    <h3>1er Prix</h3>
+                    <div class="prize-amount">50%</div>
+                    
+                </div>
+
+                <div class="prize-card silver">
+                    <div class="prize-rank">🥈</div>
+                    <h3>2ème Prix</h3>
+                    <div class="prize-amount">30%</div>
+                    
+                </div>
+
+                <div class="prize-card bronze">
+                    <div class="prize-rank">🥉</div>
+                    <h3>3ème Prix</h3>
+                    <div class="prize-amount">20%</div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trophy Section -->
+    <section class="trophy-section">
+        <div class="container">
+            <div class="trophy-content">
+                <div class="trophy-image">
+                    <img src="images/trophy.jpg" alt="Trophée CAN" class="pulse-animation">
+                </div>
+                <div class="trophy-text">
+                    <h2>La CAN Maroc 2025</h2>
+                    <p>Vivez l'excitation de la Coupe d'Afrique des Nations comme jamais auparavant et dans la bonne ambiance DFCienne.
+                    Pronostiquez chaque match, suivez vos performances, et devenez le champion
+                    des pronostiqueurs !</p>
+                    <button class="btn btn-primary" onclick="scrollToSection('prizes')">Découvrir les prix</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Prêt à gagner la 4ieme édition du jeu DFC ?</h2>
+            <p>Rejoignez les meilleurs de pronostiqueurs passionnés</p>
+            <button class="btn btn-large" onclick="scrollToSection('about')">Découvrir le jeu</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JEU DFC CAN</h3>
+                    <p>Le jeu DFC pronostics pour la CAN Maroc 2025</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#about">Le Jeu</a></li>
+                        <li><a href="#prizes">Prix</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Concepteur de la page web </h4>
+                    <ul>
+                        <li>Nom : Gue Guelamonsey Arthur</li>
+                        <li>Cel: 0767071914 </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 JEU DFC CAN. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- n8n Chat Widget Container -->
+    <div id="n8n-chat"></div>
+
+    <!-- n8n Chat Widget - CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+
+    <!-- n8n Chat Widget - JavaScript -->
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+        createChat({
+            webhookUrl: 'https://oreamirah123.app.n8n.cloud/webhook/morocco-chatbot/chat',
+            mode: 'window',
+            showWelcomeScreen: false,
+            chatInputKey: 'chatInput',
+            chatSessionKey: 'sessionId',
+            defaultLanguage: 'fr',
+            initialMessages: [
+                'Bienvenue sur JEU DFC CAN ! 👋',
+                'Je suis votre assistant virtuel. Comment puis-je vous aider avec vos pronostics ?'
+            ],
+            i18n: {
+                fr: {
+                    title: 'Assistant JEU DFC CAN 🏆',
+                    subtitle: 'Posez vos questions sur le jeu et la CAN Maroc 2025',
+                    footer: 'Sécurise ton Marrakech !',
+                    getStarted: 'Nouvelle conversation',
+                    inputPlaceholder: 'Tapez votre question...',
+                },
+                en: {
+                    title: 'JEU DFC CAN Assistant 🏆',
+                    subtitle: 'Ask about the game and CAN Morocco 2025',
+                    footer: 'Secure your Marrakech!',
+                    getStarted: 'New conversation',
+                    inputPlaceholder: 'Type your question...',
+                }
+            }
+        });
+
+        // Force user message text to be white - Apply after chat loads
+        setTimeout(() => {
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = `
+                /* FORCE USER MESSAGE TEXT COLOR - JavaScript Override */
+                #n8n-chat [data-message-role="user"],
+                #n8n-chat [data-message-role="user"] *,
+                #n8n-chat [data-message-role="user"] p,
+                #n8n-chat [data-message-role="user"] span,
+                #n8n-chat [data-message-role="user"] div {
+                    color: #ffffff !important;
+                    -webkit-text-fill-color: #ffffff !important;
+                }
+
+                #n8n-chat [data-message-role="user"] {
+                    background: #9C1A1C !important;
+                    background-color: #9C1A1C !important;
+                }
+            `;
+            document.head.appendChild(styleSheet);
+
+            console.log('✅ User message text color override applied!');
+        }, 1000);
+
+        // Apply style override whenever a mutation is detected (new messages)
+        const observer = new MutationObserver(() => {
+            const userMessages = document.querySelectorAll('#n8n-chat [data-message-role="user"]');
+            userMessages.forEach(msg => {
+                msg.style.color = '#ffffff';
+                msg.style.backgroundColor = '#9C1A1C';
+                const allElements = msg.querySelectorAll('*');
+                allElements.forEach(el => {
+                    el.style.color = '#ffffff';
+                });
+            });
+        });
+
+        setTimeout(() => {
+            const chatContainer = document.getElementById('n8n-chat');
+            if (chatContainer) {
+                observer.observe(chatContainer, {
+                    childList: true,
+                    subtree: true
+                });
+                console.log('✅ Message color observer started!');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
